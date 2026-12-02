@@ -59,3 +59,14 @@ Para un flujo maestro-detalle reactivo en SwiftUI, **MVVM + Clean ligero** manti
    cp Config/Secrets.xcconfig.example Config/Secrets.xcconfig
    ```
 3. Reemplaza `your_api_key_here` en `Config/Secrets.xcconfig` con tu clave. Si no la configuras, la app funcionará automáticamente con el catálogo local v5.
+
+### 3. Capa de Presentación (`Presentation` / SwiftUI) y Proyecto Xcode
+- **`CountriesApp` y `AppConfiguration`**: *Composition Root* que inyecta las dependencias y lee la configuración de forma segura desde `Info.plist` / `.xcconfig`.
+- **`CountryListViewModel` (`@MainActor @Observable`)**: maneja estados explícitos (`loading`, `loaded`, `empty`, `error`), búsqueda reactiva en cada carácter con **debounce de 350 ms** y **cancelación de tareas previas (`Task.cancel()`)** para evitar *race conditions*, además de búsqueda inmediata al tocar `BUSCAR` y restauración desde memoria al limpiar el filtro.
+- **`CountryListView`**: vista inicial centrada (`ProgressView` + `"Loading"`), barra de búsqueda con botón `BUSCAR` y limpieza rápida, *pull-to-refresh*, cierre interactivo del teclado, estados vacío y error con reintento, y soporte de VoiceOver / Dark Mode / Dynamic Type.
+- **`CountryDetailView`**: cabecera con bandera en alta resolución (`FlagImageView`), códigos ISO-2/ISO-3, tarjeta destacada de **Monedas** (nombre, código ISO y símbolo), información demográfica formateada, descripción y mapa nativo con `MapKit`.
+
+#### Cómo ejecutar la aplicación
+1. Abre `CountriesApp.xcodeproj` en Xcode.
+2. Selecciona el esquema `CountriesApp` y un simulador iOS (17.0+).
+3. Ejecuta con `Cmd + R`.
