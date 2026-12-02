@@ -70,3 +70,21 @@ Para un flujo maestro-detalle reactivo en SwiftUI, **MVVM + Clean ligero** manti
 1. Abre `CountriesApp.xcodeproj` en Xcode.
 2. Selecciona el esquema `CountriesApp` y un simulador iOS (17.0+).
 3. Ejecuta con `Cmd + R`.
+
+### 4. Pruebas Unitarias (`CountriesAppTests`)
+Suite completa en `XCTest` con foco en comportamiento real y *edge cases*:
+- **`HTTPClientTests`**: verificación de cabeceras `Authorization: Bearer`, query params (`q`, `limit`, `response_fields`), paso limpio de `404`, errores `401`/`503` y modo sin conexión mediante `MockURLProtocol`.
+- **`CountryV5DTOTests`**: decodificación del esquema RestCountries v5 completo y casos borde con campos opcionales vacíos (ej. Antártida sin capital ni monedas).
+- **`CountryRepositoryTests`**: paginación multi-página (`meta.more == true`), caché en memoria, `forceRefresh`, `404 → []` y fallback local sin API Key.
+- **`CountryListViewModelTests`**: transiciones `loading → loaded / error / empty`, debounce y cancelación de búsquedas rápidas, restauración al limpiar búsqueda y ranking jerárquico por relevancia de nombre.
+
+#### Cómo ejecutar las pruebas
+- En Xcode: presiona `Cmd + U` con el esquema `CountriesApp`.
+
+---
+
+## Mejoras consideradas para un entorno productivo bancario
+
+- **Seguridad de transporte**: *Certificate / Public Key Pinning* en `URLSessionDelegate` y gestión de credenciales efímeras en Keychain.
+- **Persistencia offline**: almacenamiento cifrado local (`SwiftData` / `CoreData` con `NSFileProtectionComplete`) y expiración TTL del catálogo.
+- **Modularización y CI/CD**: separación en paquetes SPM (`Domain`, `Networking`, `DesignSystem`), pruebas UI (`XCUITest`) y verificación automática en GitHub Actions con umbral mínimo de cobertura.
