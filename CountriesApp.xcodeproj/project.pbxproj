@@ -27,7 +27,23 @@
 		1343BC570A7A3DFAFF018204 /* CountryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A97389AC94E8AFF99FB376C /* CountryDetailView.swift */; };
 		32E4518B51F228FF2ABA74CC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7D9B3E2C6A2AB7BBBCFB7BCE /* Assets.xcassets */; };
 		35D2CA51AAE7FEE4FF9139D9 /* countries_fallback.json in Resources */ = {isa = PBXBuildFile; fileRef = 216B7DC0E9029DBC5D37C149 /* countries_fallback.json */; };
+		3369E1BED5CB628BD18EB595 /* MockURLProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEE4FD447A305100B404C910 /* MockURLProtocol.swift */; };
+		1C5758561487F3D2030518D0 /* MockCountryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFE11A2C2A81C1E8EC20E4FF /* MockCountryRepository.swift */; };
+		6CBA2E881EEA79B4A7D99EE6 /* HTTPClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACC6C7D917400299CEF597F2 /* HTTPClientTests.swift */; };
+		6C5F469EB0BEBB8C8AF22C92 /* CountryV5DTOTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D01A1F34BE03FE8ABBABAB32 /* CountryV5DTOTests.swift */; };
+		649C8129479F07639CB69FEF /* CountryRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9CA8E531E3D650BFB671A9 /* CountryRepositoryTests.swift */; };
+		2AD1703D947BFF6BAFE2979B /* CountryListViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 214528E2374F78CE9C17DB47 /* CountryListViewModelTests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7650DD2C2D5703B11114741C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 16EEAF57BAFC2A41CAB7C99A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C9F45524962D088FBA96DA08;
+			remoteInfo = CountriesApp;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		70C56A13B254CF0A6DB72B3B /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppConfiguration.swift"; sourceTree = "<group>"; };
@@ -53,11 +69,25 @@
 		135EF6A9B03F2102D8C4D0C4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
 		F450C67DA8E2E472408D9895 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Base.xcconfig"; sourceTree = "<group>"; };
 		3BDDADC0E575A3DB7DA9AA48 /* Secrets.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Secrets.xcconfig.example"; sourceTree = "<group>"; };
+		BEE4FD447A305100B404C910 /* MockURLProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MockURLProtocol.swift"; sourceTree = "<group>"; };
+		CFE11A2C2A81C1E8EC20E4FF /* MockCountryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MockCountryRepository.swift"; sourceTree = "<group>"; };
+		ACC6C7D917400299CEF597F2 /* HTTPClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HTTPClientTests.swift"; sourceTree = "<group>"; };
+		D01A1F34BE03FE8ABBABAB32 /* CountryV5DTOTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CountryV5DTOTests.swift"; sourceTree = "<group>"; };
+		7E9CA8E531E3D650BFB671A9 /* CountryRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CountryRepositoryTests.swift"; sourceTree = "<group>"; };
+		214528E2374F78CE9C17DB47 /* CountryListViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CountryListViewModelTests.swift"; sourceTree = "<group>"; };
 		D9730C12B890D116AC692E1F /* CountriesApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CountriesApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AC603BF7E2B08C9B4FFBF819 /* CountriesAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CountriesAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		61D85E48ABD4C58BF0072A49 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9BD897F0A7DC24ECB53342F3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -72,6 +102,7 @@
 			children = (
 				C1329BAC4B0A96B8118709D9 /* Config */,
 				FA66022DFDA5C5FB1FFE6861 /* CountriesApp */,
+				0E8A19B88C6E2FA30A4F9A35 /* CountriesAppTests */,
 				5ADE8A4128725EB9150C196B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -249,10 +280,32 @@
 			path = "Resources";
 			sourceTree = "<group>";
 		};
+		0E8A19B88C6E2FA30A4F9A35 /* CountriesAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				BB18644B0855FB9649B7F11A /* Mocks */,
+				214528E2374F78CE9C17DB47 /* CountryListViewModelTests.swift */,
+				7E9CA8E531E3D650BFB671A9 /* CountryRepositoryTests.swift */,
+				D01A1F34BE03FE8ABBABAB32 /* CountryV5DTOTests.swift */,
+				ACC6C7D917400299CEF597F2 /* HTTPClientTests.swift */,
+			);
+			path = "CountriesAppTests";
+			sourceTree = "<group>";
+		};
+		BB18644B0855FB9649B7F11A /* Mocks */ = {
+			isa = PBXGroup;
+			children = (
+				CFE11A2C2A81C1E8EC20E4FF /* MockCountryRepository.swift */,
+				BEE4FD447A305100B404C910 /* MockURLProtocol.swift */,
+			);
+			path = "Mocks";
+			sourceTree = "<group>";
+		};
 		5ADE8A4128725EB9150C196B /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				D9730C12B890D116AC692E1F /* CountriesApp.app */,
+				AC603BF7E2B08C9B4FFBF819 /* CountriesAppTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -277,6 +330,24 @@
 			productReference = D9730C12B890D116AC692E1F /* CountriesApp.app */;
 			productType = "com.apple.product-type.application";
 		};
+		385F6D1BD8E774F956FF142E /* CountriesAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EEB72EF62753D58B34C0A918 /* Build configuration list for PBXNativeTarget "CountriesAppTests" */;
+			buildPhases = (
+				C2C867FEB507DB914C2126B0 /* Sources */,
+				9BD897F0A7DC24ECB53342F3 /* Frameworks */,
+				4C1C9CA0B2757DBC822D263B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3D81FA4A300A8BB4E4693108 /* PBXTargetDependency */,
+			);
+			name = CountriesAppTests;
+			productName = CountriesAppTests;
+			productReference = AC603BF7E2B08C9B4FFBF819 /* CountriesAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -289,6 +360,10 @@
 				TargetAttributes = {
 					C9F45524962D088FBA96DA08 = {
 						CreatedOnToolsVersion = 16.2;
+					};
+					385F6D1BD8E774F956FF142E = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = C9F45524962D088FBA96DA08;
 					};
 				};
 			};
@@ -307,6 +382,7 @@
 			projectRoot = "";
 			targets = (
 				C9F45524962D088FBA96DA08 /* CountriesApp */,
+				385F6D1BD8E774F956FF142E /* CountriesAppTests */,
 			);
 		};
 /* End PBXProject section */
@@ -318,6 +394,13 @@
 			files = (
 				32E4518B51F228FF2ABA74CC /* Assets.xcassets in Resources */,
 				35D2CA51AAE7FEE4FF9139D9 /* countries_fallback.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4C1C9CA0B2757DBC822D263B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -349,7 +432,28 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C2C867FEB507DB914C2126B0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3369E1BED5CB628BD18EB595 /* MockURLProtocol.swift in Sources */,
+				1C5758561487F3D2030518D0 /* MockCountryRepository.swift in Sources */,
+				6CBA2E881EEA79B4A7D99EE6 /* HTTPClientTests.swift in Sources */,
+				6C5F469EB0BEBB8C8AF22C92 /* CountryV5DTOTests.swift in Sources */,
+				649C8129479F07639CB69FEF /* CountryRepositoryTests.swift in Sources */,
+				2AD1703D947BFF6BAFE2979B /* CountryListViewModelTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3D81FA4A300A8BB4E4693108 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C9F45524962D088FBA96DA08 /* CountriesApp */;
+			targetProxy = 7650DD2C2D5703B11114741C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		DA925284BA893A0B7CD58824 /* Debug */ = {
@@ -448,6 +552,40 @@
 			};
 			name = Release;
 		};
+		640B26C23A6E466E596B316C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.coforge.countries.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CountriesApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CountriesApp";
+			};
+			name = Debug;
+		};
+		8DA32134C823EE697DE739E6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.coforge.countries.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CountriesApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CountriesApp";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -465,6 +603,15 @@
 			buildConfigurations = (
 				7371A6B6FA3DC61535FF98BB /* Debug */,
 				5D7977E946686638EB4B0BD7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EEB72EF62753D58B34C0A918 /* Build configuration list for PBXNativeTarget "CountriesAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				640B26C23A6E466E596B316C /* Debug */,
+				8DA32134C823EE697DE739E6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
