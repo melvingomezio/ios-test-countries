@@ -22,9 +22,50 @@ struct SearchCountriesUseCase: SearchCountriesUseCaseProtocol {
         }
 
         let result = try await repository.searchCountries(query: trimmed)
-        let sorted = result.countries.sorted {
-            $0.commonName.localizedCaseInsensitiveCompare($1.commonName) == .orderedAscending
+        let normalizedQuery = Self.normalize(trimmed)
+
+        let ranked = result.countries
+            .compactMap { country -> (rank: Int, country: Country)? in
+                guard let rank = Self.relevanceRank(for: country, normalizedQuery: normalizedQuery) else {
+                    return nil
+                }
+                return (rank, country)
+            }
+            .sorted { lhs, rhs in
+                if lhs.rank != rhs.rank {
+                    return lhs.rank < rhs.rank
+                }
+                return lhs.country.commonName.localizedCaseInsensitiveCompare(rhs.country.commonName) == .orderedAscending
+            }
+            .map(\.country)
+
+        return CountryQueryResult(countries: ranked, origin: result.origin)
+    }
+
+    private static func relevanceRank(for country: Country, normalizedQuery: String) -> Int? {
+        let common = normalize(country.commonName)
+        if common.hasPrefix(normalizedQuery) {
+            return 0
         }
-        return CountryQueryResult(countries: sorted, origin: result.origin)
+
+        let words = common.split(whereSeparator: { !$0.isLetter && !$0.isNumber })
+        if words.contains(where: { $0.hasPrefix(normalizedQuery) }) {
+            return 1
+        }
+
+        if common.contains(normalizedQuery) {
+            return 2
+        }
+
+        let official = normalize(country.officialName)
+        if official.hasPrefix(normalizedQuery) || official.contains(normalizedQuery) {
+            return 3
+        }
+
+        return nil
+    }
+
+    private static func normalize(_ value: String) -> String {
+        value.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
     }
 }

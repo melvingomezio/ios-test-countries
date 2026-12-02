@@ -1,0 +1,475 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C430798656793ECE9B6B4E95 /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C56A13B254CF0A6DB72B3B /* AppConfiguration.swift */; };
+		7DE9905A6D3909219103382D /* CountriesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60300D0EA6496903060B2CB2 /* CountriesApp.swift */; };
+		01E331A51D8FBF24C70CA074 /* Country.swift in Sources */ = {isa = PBXBuildFile; fileRef = 950AA09E20D07094D09F20D0 /* Country.swift */; };
+		4A8E6335D00A108DEDE3520F /* CountryError.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D44D15168D5F6EB4A518AC /* CountryError.swift */; };
+		CD9D762A7AFE437CF2916FEA /* CountryRepositoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2BB22613AC8945DED674E64 /* CountryRepositoryProtocol.swift */; };
+		1E4F51DD5C5B4DEDC293C957 /* FetchCountriesUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DB549245AC39E71AAF9196C /* FetchCountriesUseCase.swift */; };
+		E174E52156780C248A559811 /* SearchCountriesUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 678F6620C87019437707ADE8 /* SearchCountriesUseCase.swift */; };
+		BFA1311F7F711BA8A0E54CB2 /* Endpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2817AE17A8D324E5C0D57BA7 /* Endpoint.swift */; };
+		B5078EC7AFE4331CE4FA84B5 /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9647210C6F632E3A21BF26F8 /* HTTPClient.swift */; };
+		FF8801849D4ADC0C2DD1FBA9 /* CountryV5DTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DD51E188BD6FFCD11E2B9A7 /* CountryV5DTO.swift */; };
+		371CDDE3DBB75EA2B1BF148A /* LocalCountryDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5DB272DB025C07B0BEBC21 /* LocalCountryDataSource.swift */; };
+		20F5F35DC9B83C47F9FF429D /* CountryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EA7890B03FC38081D7C7846 /* CountryRepository.swift */; };
+		9598F9403E30BB89423581D9 /* ImageCacheService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCD864BB23FA3B4E16B18CD1 /* ImageCacheService.swift */; };
+		E30E75BD2112F95C8BF56FE9 /* CountryListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29F2A48465890247DA6B9724 /* CountryListViewModel.swift */; };
+		2E6C4618952AB1A5E2B47913 /* CountryListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A74A11DA3C51E452585BD106 /* CountryListView.swift */; };
+		F040FE0FA2E00E67235FE114 /* FlagImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 958028B11AB16811E96815CB /* FlagImageView.swift */; };
+		6591F00D1E5867950C22286E /* CountryRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3ED9CD58783B64115089145 /* CountryRowView.swift */; };
+		1343BC570A7A3DFAFF018204 /* CountryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A97389AC94E8AFF99FB376C /* CountryDetailView.swift */; };
+		32E4518B51F228FF2ABA74CC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7D9B3E2C6A2AB7BBBCFB7BCE /* Assets.xcassets */; };
+		35D2CA51AAE7FEE4FF9139D9 /* countries_fallback.json in Resources */ = {isa = PBXBuildFile; fileRef = 216B7DC0E9029DBC5D37C149 /* countries_fallback.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		70C56A13B254CF0A6DB72B3B /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppConfiguration.swift"; sourceTree = "<group>"; };
+		60300D0EA6496903060B2CB2 /* CountriesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CountriesApp.swift"; sourceTree = "<group>"; };
+		950AA09E20D07094D09F20D0 /* Country.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Country.swift"; sourceTree = "<group>"; };
+		D2D44D15168D5F6EB4A518AC /* CountryError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CountryError.swift"; sourceTree = "<group>"; };
+		C2BB22613AC8945DED674E64 /* CountryRepositoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CountryRepositoryProtocol.swift"; sourceTree = "<group>"; };
+		6DB549245AC39E71AAF9196C /* FetchCountriesUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FetchCountriesUseCase.swift"; sourceTree = "<group>"; };
+		678F6620C87019437707ADE8 /* SearchCountriesUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SearchCountriesUseCase.swift"; sourceTree = "<group>"; };
+		2817AE17A8D324E5C0D57BA7 /* Endpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Endpoint.swift"; sourceTree = "<group>"; };
+		9647210C6F632E3A21BF26F8 /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HTTPClient.swift"; sourceTree = "<group>"; };
+		8DD51E188BD6FFCD11E2B9A7 /* CountryV5DTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CountryV5DTO.swift"; sourceTree = "<group>"; };
+		DA5DB272DB025C07B0BEBC21 /* LocalCountryDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LocalCountryDataSource.swift"; sourceTree = "<group>"; };
+		4EA7890B03FC38081D7C7846 /* CountryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CountryRepository.swift"; sourceTree = "<group>"; };
+		DCD864BB23FA3B4E16B18CD1 /* ImageCacheService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ImageCacheService.swift"; sourceTree = "<group>"; };
+		29F2A48465890247DA6B9724 /* CountryListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CountryListViewModel.swift"; sourceTree = "<group>"; };
+		A74A11DA3C51E452585BD106 /* CountryListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CountryListView.swift"; sourceTree = "<group>"; };
+		958028B11AB16811E96815CB /* FlagImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlagImageView.swift"; sourceTree = "<group>"; };
+		F3ED9CD58783B64115089145 /* CountryRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CountryRowView.swift"; sourceTree = "<group>"; };
+		1A97389AC94E8AFF99FB376C /* CountryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CountryDetailView.swift"; sourceTree = "<group>"; };
+		7D9B3E2C6A2AB7BBBCFB7BCE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		216B7DC0E9029DBC5D37C149 /* countries_fallback.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "countries_fallback.json"; sourceTree = "<group>"; };
+		135EF6A9B03F2102D8C4D0C4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		F450C67DA8E2E472408D9895 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Base.xcconfig"; sourceTree = "<group>"; };
+		3BDDADC0E575A3DB7DA9AA48 /* Secrets.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Secrets.xcconfig.example"; sourceTree = "<group>"; };
+		D9730C12B890D116AC692E1F /* CountriesApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CountriesApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		61D85E48ABD4C58BF0072A49 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3C9D7F1ECE6B1C2C05B9A223 = {
+			isa = PBXGroup;
+			children = (
+				C1329BAC4B0A96B8118709D9 /* Config */,
+				FA66022DFDA5C5FB1FFE6861 /* CountriesApp */,
+				5ADE8A4128725EB9150C196B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C1329BAC4B0A96B8118709D9 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				F450C67DA8E2E472408D9895 /* Base.xcconfig */,
+				3BDDADC0E575A3DB7DA9AA48 /* Secrets.xcconfig.example */,
+			);
+			path = "Config";
+			sourceTree = "<group>";
+		};
+		FA66022DFDA5C5FB1FFE6861 /* CountriesApp */ = {
+			isa = PBXGroup;
+			children = (
+				2A9AEBD5F27F3B8807EC4367 /* App */,
+				50FE03D5E6D641EE95493A61 /* Data */,
+				0C277148012E06F487307F65 /* Domain */,
+				7C59449F5547EBBC21E205C6 /* Presentation */,
+				64C603A3784F38B5ED7EDD06 /* Resources */,
+				135EF6A9B03F2102D8C4D0C4 /* Info.plist */,
+			);
+			path = "CountriesApp";
+			sourceTree = "<group>";
+		};
+		2A9AEBD5F27F3B8807EC4367 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				70C56A13B254CF0A6DB72B3B /* AppConfiguration.swift */,
+				60300D0EA6496903060B2CB2 /* CountriesApp.swift */,
+			);
+			path = "App";
+			sourceTree = "<group>";
+		};
+		50FE03D5E6D641EE95493A61 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				5BDF1063C83F8A0163856376 /* DTOs */,
+				332D88FD79841BBB9394B39B /* ImageCache */,
+				D9E339FBEFEF27C07EFA8651 /* Local */,
+				6C29C7C1023737837C415DC1 /* Networking */,
+				180199EC1C836A0DFABD4BB9 /* Repositories */,
+			);
+			path = "Data";
+			sourceTree = "<group>";
+		};
+		5BDF1063C83F8A0163856376 /* DTOs */ = {
+			isa = PBXGroup;
+			children = (
+				8DD51E188BD6FFCD11E2B9A7 /* CountryV5DTO.swift */,
+			);
+			path = "DTOs";
+			sourceTree = "<group>";
+		};
+		332D88FD79841BBB9394B39B /* ImageCache */ = {
+			isa = PBXGroup;
+			children = (
+				DCD864BB23FA3B4E16B18CD1 /* ImageCacheService.swift */,
+			);
+			path = "ImageCache";
+			sourceTree = "<group>";
+		};
+		D9E339FBEFEF27C07EFA8651 /* Local */ = {
+			isa = PBXGroup;
+			children = (
+				DA5DB272DB025C07B0BEBC21 /* LocalCountryDataSource.swift */,
+			);
+			path = "Local";
+			sourceTree = "<group>";
+		};
+		6C29C7C1023737837C415DC1 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				2817AE17A8D324E5C0D57BA7 /* Endpoint.swift */,
+				9647210C6F632E3A21BF26F8 /* HTTPClient.swift */,
+			);
+			path = "Networking";
+			sourceTree = "<group>";
+		};
+		180199EC1C836A0DFABD4BB9 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				4EA7890B03FC38081D7C7846 /* CountryRepository.swift */,
+			);
+			path = "Repositories";
+			sourceTree = "<group>";
+		};
+		0C277148012E06F487307F65 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				9093E500BB3B173A91AC57D3 /* Entities */,
+				0BB4867340D2B994DDD6F1A5 /* Errors */,
+				83B822CFD577E3E7383E172D /* Repositories */,
+				FAF47756CBB5DC11F5BEB53C /* UseCases */,
+			);
+			path = "Domain";
+			sourceTree = "<group>";
+		};
+		9093E500BB3B173A91AC57D3 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				950AA09E20D07094D09F20D0 /* Country.swift */,
+			);
+			path = "Entities";
+			sourceTree = "<group>";
+		};
+		0BB4867340D2B994DDD6F1A5 /* Errors */ = {
+			isa = PBXGroup;
+			children = (
+				D2D44D15168D5F6EB4A518AC /* CountryError.swift */,
+			);
+			path = "Errors";
+			sourceTree = "<group>";
+		};
+		83B822CFD577E3E7383E172D /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				C2BB22613AC8945DED674E64 /* CountryRepositoryProtocol.swift */,
+			);
+			path = "Repositories";
+			sourceTree = "<group>";
+		};
+		FAF47756CBB5DC11F5BEB53C /* UseCases */ = {
+			isa = PBXGroup;
+			children = (
+				6DB549245AC39E71AAF9196C /* FetchCountriesUseCase.swift */,
+				678F6620C87019437707ADE8 /* SearchCountriesUseCase.swift */,
+			);
+			path = "UseCases";
+			sourceTree = "<group>";
+		};
+		7C59449F5547EBBC21E205C6 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				33634F2E9CCB1768E7D7464D /* CountryDetail */,
+				26D5EFA0D1F8167BB082A6E3 /* CountryList */,
+			);
+			path = "Presentation";
+			sourceTree = "<group>";
+		};
+		33634F2E9CCB1768E7D7464D /* CountryDetail */ = {
+			isa = PBXGroup;
+			children = (
+				1A97389AC94E8AFF99FB376C /* CountryDetailView.swift */,
+			);
+			path = "CountryDetail";
+			sourceTree = "<group>";
+		};
+		26D5EFA0D1F8167BB082A6E3 /* CountryList */ = {
+			isa = PBXGroup;
+			children = (
+				3E034A16AB07524F0898452F /* Components */,
+				A74A11DA3C51E452585BD106 /* CountryListView.swift */,
+				29F2A48465890247DA6B9724 /* CountryListViewModel.swift */,
+			);
+			path = "CountryList";
+			sourceTree = "<group>";
+		};
+		3E034A16AB07524F0898452F /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				F3ED9CD58783B64115089145 /* CountryRowView.swift */,
+				958028B11AB16811E96815CB /* FlagImageView.swift */,
+			);
+			path = "Components";
+			sourceTree = "<group>";
+		};
+		64C603A3784F38B5ED7EDD06 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				7D9B3E2C6A2AB7BBBCFB7BCE /* Assets.xcassets */,
+				216B7DC0E9029DBC5D37C149 /* countries_fallback.json */,
+			);
+			path = "Resources";
+			sourceTree = "<group>";
+		};
+		5ADE8A4128725EB9150C196B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D9730C12B890D116AC692E1F /* CountriesApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C9F45524962D088FBA96DA08 /* CountriesApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B5CB73E473562139D609B498 /* Build configuration list for PBXNativeTarget "CountriesApp" */;
+			buildPhases = (
+				AD7F4DA0D2B5600DAD6CC1D4 /* Sources */,
+				61D85E48ABD4C58BF0072A49 /* Frameworks */,
+				1D1DCE0D308435F6082AAF5E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CountriesApp;
+			productName = CountriesApp;
+			productReference = D9730C12B890D116AC692E1F /* CountriesApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		16EEAF57BAFC2A41CAB7C99A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					C9F45524962D088FBA96DA08 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+				};
+			};
+			buildConfigurationList = DB7145DD3603231110CB2F09 /* Build configuration list for PBXProject "CountriesApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				es,
+				Base,
+			);
+			mainGroup = 3C9D7F1ECE6B1C2C05B9A223;
+			productRefGroup = 5ADE8A4128725EB9150C196B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C9F45524962D088FBA96DA08 /* CountriesApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1D1DCE0D308435F6082AAF5E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				32E4518B51F228FF2ABA74CC /* Assets.xcassets in Resources */,
+				35D2CA51AAE7FEE4FF9139D9 /* countries_fallback.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AD7F4DA0D2B5600DAD6CC1D4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C430798656793ECE9B6B4E95 /* AppConfiguration.swift in Sources */,
+				7DE9905A6D3909219103382D /* CountriesApp.swift in Sources */,
+				01E331A51D8FBF24C70CA074 /* Country.swift in Sources */,
+				4A8E6335D00A108DEDE3520F /* CountryError.swift in Sources */,
+				CD9D762A7AFE437CF2916FEA /* CountryRepositoryProtocol.swift in Sources */,
+				1E4F51DD5C5B4DEDC293C957 /* FetchCountriesUseCase.swift in Sources */,
+				E174E52156780C248A559811 /* SearchCountriesUseCase.swift in Sources */,
+				BFA1311F7F711BA8A0E54CB2 /* Endpoint.swift in Sources */,
+				B5078EC7AFE4331CE4FA84B5 /* HTTPClient.swift in Sources */,
+				FF8801849D4ADC0C2DD1FBA9 /* CountryV5DTO.swift in Sources */,
+				371CDDE3DBB75EA2B1BF148A /* LocalCountryDataSource.swift in Sources */,
+				20F5F35DC9B83C47F9FF429D /* CountryRepository.swift in Sources */,
+				9598F9403E30BB89423581D9 /* ImageCacheService.swift in Sources */,
+				E30E75BD2112F95C8BF56FE9 /* CountryListViewModel.swift in Sources */,
+				2E6C4618952AB1A5E2B47913 /* CountryListView.swift in Sources */,
+				F040FE0FA2E00E67235FE114 /* FlagImageView.swift in Sources */,
+				6591F00D1E5867950C22286E /* CountryRowView.swift in Sources */,
+				1343BC570A7A3DFAFF018204 /* CountryDetailView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		DA925284BA893A0B7CD58824 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F450C67DA8E2E472408D9895 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DE0782D262A66EE774C897C3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F450C67DA8E2E472408D9895 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7371A6B6FA3DC61535FF98BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CountriesApp/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.coforge.countries;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5D7977E946686638EB4B0BD7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CountriesApp/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.coforge.countries;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DB7145DD3603231110CB2F09 /* Build configuration list for PBXProject "CountriesApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA925284BA893A0B7CD58824 /* Debug */,
+				DE0782D262A66EE774C897C3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B5CB73E473562139D609B498 /* Build configuration list for PBXNativeTarget "CountriesApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7371A6B6FA3DC61535FF98BB /* Debug */,
+				5D7977E946686638EB4B0BD7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 16EEAF57BAFC2A41CAB7C99A /* Project object */;
+}
