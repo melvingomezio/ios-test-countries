@@ -49,7 +49,7 @@ Para un flujo maestro-detalle reactivo en SwiftUI, **MVVM + Clean ligero** manti
 - **Detección de deprecación de `v3.1`**: al validar los endpoints del enunciado (`restcountries.com/v3.1/all` y `/v3.1/name/{name}`), la API devuelve `countries.version_deprecated` solicitando migrar a **RestCountries v5** (`https://api.restcountries.com/countries/v5`), que requiere autenticación mediante `Authorization: Bearer <API_KEY>`.
 - **`Endpoint` y `URLSessionHTTPClient`**: construcción segura de URLs con `URLComponents`, reducción de payload mediante `response_fields`, logging estructurado con `OSLog` y manejo explícito de códigos HTTP (`200..299`, `401/403`, `404`, `429`, `5xx`) y cancelación.
 - **`CountryV5DTO`**: mapeo defensivo del contrato JSON v5 hacia `Country`, tolerando campos opcionales ausentes (por ejemplo, territorios sin capital ni moneda oficial como Antártida).
-- **`CountryRepository` (`actor`)**: caché en memoria *thread-safe*, tratamiento de HTTP `404` en búsquedas como resultado vacío (no error fatal) y **fallback automático** al catálogo local `countries_fallback.json` (mismo esquema v5) cuando no se ha configurado una API Key.
+- **`CountryRepository` (`actor`)**: paginación automática sobre `GET /countries/v5` (`limit=100`, avanzando `offset` mientras `data.meta.more == true`), caché en memoria *thread-safe*, tratamiento de HTTP `404` en búsquedas como resultado vacío (no error fatal) y **fallback automático** al catálogo local `countries_fallback.json` (mismo esquema v5) cuando no se ha configurado una API Key.
 - **`ImageCacheService` (`actor`)**: caché en memoria con `NSCache` para imágenes de banderas.
 
 #### Cómo activar datos en vivo (RestCountries v5)

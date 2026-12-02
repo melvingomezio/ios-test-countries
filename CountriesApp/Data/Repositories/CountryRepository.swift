@@ -43,19 +43,54 @@ actor CountryRepository: CountryRepositoryProtocol {
             return result
         }
 
-        let endpoint = Endpoint.allCountriesV5(baseURL: baseURL, apiKey: apiKey)
-        let response = try await httpClient.send(endpoint)
-
-        if response.statusCode == 404 {
-            let result = CountryQueryResult(countries: [], origin: .remoteV5)
-            cachedAllCountries = result
-            return result
-        }
-
-        let countries = try decodeCountries(from: response.data)
+        let countries = try await fetchAllPaginatedRemoteCountries(apiKey: apiKey)
         let result = CountryQueryResult(countries: countries, origin: .remoteV5)
         cachedAllCountries = result
         return result
+    }
+
+    private func fetchAllPaginatedRemoteCountries(apiKey: String) async throws -> [Country] {
+        let pageSize = Endpoint.defaultPageLimit
+        let maxPages = 10
+
+        var collected: [Country] = []
+        var seenIDs: Set<String> = []
+        var offset = 0
+
+        for _ in 0..<maxPages {
+            try Task.checkCancellation()
+
+            let endpoint = Endpoint.allCountriesV5(
+                baseURL: baseURL,
+                apiKey: apiKey,
+                limit: pageSize,
+                offset: offset
+            )
+            let response = try await httpClient.send(endpoint)
+
+            if response.statusCode == 404 {
+                break
+            }
+
+            let envelope = try decodeEnvelope(from: response.data)
+            let pageCountries = (envelope.data?.objects ?? []).compactMap { $0.toDomain() }
+
+            for country in pageCountries where seenIDs.insert(country.id).inserted {
+                collected.append(country)
+            }
+
+            guard envelope.data?.meta?.more == true else {
+                break
+            }
+
+            let step = envelope.data?.meta?.count ?? envelope.data?.meta?.limit ?? pageSize
+            guard step > 0 else {
+                break
+            }
+            offset += step
+        }
+
+        return collected
     }
 
     func searchCountries(query: String) async throws -> CountryQueryResult {
@@ -83,9 +118,13 @@ actor CountryRepository: CountryRepositoryProtocol {
     }
 
     private func decodeCountries(from data: Data) throws -> [Country] {
+        let envelope = try decodeEnvelope(from: data)
+        return (envelope.data?.objects ?? []).compactMap { $0.toDomain() }
+    }
+
+    private func decodeEnvelope(from data: Data) throws -> CountriesV5EnvelopeDTO {
         do {
-            let envelope = try decoder.decode(CountriesV5EnvelopeDTO.self, from: data)
-            return (envelope.data?.objects ?? []).compactMap { $0.toDomain() }
+            return try decoder.decode(CountriesV5EnvelopeDTO.self, from: data)
         } catch {
             throw CountryError.decodingFailed
         }

@@ -1,8 +1,17 @@
 import Foundation
 
 struct CountriesV5EnvelopeDTO: Decodable, Sendable {
+    struct MetaDTO: Decodable, Sendable {
+        let total: Int?
+        let count: Int?
+        let limit: Int?
+        let offset: Int?
+        let more: Bool?
+    }
+
     struct DataContainerDTO: Decodable, Sendable {
         let objects: [CountryV5DTO]?
+        let meta: MetaDTO?
     }
 
     let data: DataContainerDTO?

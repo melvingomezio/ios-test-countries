@@ -23,11 +23,20 @@ struct Endpoint: Sendable {
         "descriptions"
     ].joined(separator: ",")
 
-    static func allCountriesV5(baseURL: String, apiKey: String) -> Endpoint {
+    static let defaultPageLimit = 100
+
+    static func allCountriesV5(
+        baseURL: String,
+        apiKey: String,
+        limit: Int = defaultPageLimit,
+        offset: Int = 0
+    ) -> Endpoint {
         Endpoint(
             baseURL: baseURL,
             path: "/countries/v5",
             queryItems: [
+                URLQueryItem(name: "limit", value: String(limit)),
+                URLQueryItem(name: "offset", value: String(offset)),
                 URLQueryItem(name: "response_fields", value: defaultResponseFields)
             ],
             headers: [
@@ -37,12 +46,18 @@ struct Endpoint: Sendable {
         )
     }
 
-    static func searchCountriesV5(baseURL: String, apiKey: String, query: String) -> Endpoint {
+    static func searchCountriesV5(
+        baseURL: String,
+        apiKey: String,
+        query: String,
+        limit: Int = defaultPageLimit
+    ) -> Endpoint {
         Endpoint(
             baseURL: baseURL,
             path: "/countries/v5",
             queryItems: [
                 URLQueryItem(name: "q", value: query),
+                URLQueryItem(name: "limit", value: String(limit)),
                 URLQueryItem(name: "response_fields", value: defaultResponseFields)
             ],
             headers: [
