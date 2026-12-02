@@ -1,0 +1,8 @@
+// Base configuration shared across Debug and Release builds.
+// Default values (used when Config/Secrets.xcconfig is not present).
+RESTCOUNTRIES_BASE_URL = https:/$()/api.restcountries.com
+RESTCOUNTRIES_API_KEY =
+
+// Optional secrets override: if Config/Secrets.xcconfig exists locally,
+// it overrides RESTCOUNTRIES_API_KEY without ever committing secrets to Git.
+#include? "Secrets.xcconfig"
