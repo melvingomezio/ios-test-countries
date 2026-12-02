@@ -44,3 +44,18 @@ Para un flujo maestro-detalle reactivo en SwiftUI, **MVVM + Clean ligero** manti
 - **`CountryError`**: catálogo tipado de errores (`LocalizedError`, `Equatable`, `Sendable`) con mensajes claros orientados al usuario.
 - **`CountryRepositoryProtocol`**: contrato asíncrono para obtener el catálogo completo (con opción `forceRefresh`) y buscar por nombre, devolviendo además el origen de los datos (`DataSourceOrigin`).
 - **Casos de uso (`FetchCountriesUseCase` y `SearchCountriesUseCase`)**: encapsulan las reglas de negocio (normalización de búsqueda, restauración de catálogo cuando el texto queda vacío y ordenamiento alfabético localizado).
+
+### 2. Capa de Datos (`Data`) y migración RestCountries `v3.1` → `v5`
+- **Detección de deprecación de `v3.1`**: al validar los endpoints del enunciado (`restcountries.com/v3.1/all` y `/v3.1/name/{name}`), la API devuelve `countries.version_deprecated` solicitando migrar a **RestCountries v5** (`https://api.restcountries.com/countries/v5`), que requiere autenticación mediante `Authorization: Bearer <API_KEY>`.
+- **`Endpoint` y `URLSessionHTTPClient`**: construcción segura de URLs con `URLComponents`, reducción de payload mediante `response_fields`, logging estructurado con `OSLog` y manejo explícito de códigos HTTP (`200..299`, `401/403`, `404`, `429`, `5xx`) y cancelación.
+- **`CountryV5DTO`**: mapeo defensivo del contrato JSON v5 hacia `Country`, tolerando campos opcionales ausentes (por ejemplo, territorios sin capital ni moneda oficial como Antártida).
+- **`CountryRepository` (`actor`)**: caché en memoria *thread-safe*, tratamiento de HTTP `404` en búsquedas como resultado vacío (no error fatal) y **fallback automático** al catálogo local `countries_fallback.json` (mismo esquema v5) cuando no se ha configurado una API Key.
+- **`ImageCacheService` (`actor`)**: caché en memoria con `NSCache` para imágenes de banderas.
+
+#### Cómo activar datos en vivo (RestCountries v5)
+1. Obtén una API Key gratuita en [restcountries.com/sign-up](https://restcountries.com/sign-up).
+2. Copia la plantilla local de secretos (ignorada en `.gitignore`):
+   ```bash
+   cp Config/Secrets.xcconfig.example Config/Secrets.xcconfig
+   ```
+3. Reemplaza `your_api_key_here` en `Config/Secrets.xcconfig` con tu clave. Si no la configuras, la app funcionará automáticamente con el catálogo local v5.
