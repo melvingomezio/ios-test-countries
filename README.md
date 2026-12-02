@@ -34,3 +34,13 @@ Para un flujo maestro-detalle reactivo en SwiftUI, **MVVM + Clean ligero** manti
 
 - **Xcode**: 16.2+
 - **iOS Deployment Target**: 17.0+
+
+---
+
+## Progreso incremental
+
+### 1. Capa de Dominio (`Domain`)
+- **`Country`**: entidad inmutable (`Identifiable`, `Hashable`, `Sendable`) desacoplada del esquema externo de la API, con modelos `Currency` y `Coordinates` y formateo de población, área y códigos telefónicos.
+- **`CountryError`**: catálogo tipado de errores (`LocalizedError`, `Equatable`, `Sendable`) con mensajes claros orientados al usuario.
+- **`CountryRepositoryProtocol`**: contrato asíncrono para obtener el catálogo completo (con opción `forceRefresh`) y buscar por nombre, devolviendo además el origen de los datos (`DataSourceOrigin`).
+- **Casos de uso (`FetchCountriesUseCase` y `SearchCountriesUseCase`)**: encapsulan las reglas de negocio (normalización de búsqueda, restauración de catálogo cuando el texto queda vacío y ordenamiento alfabético localizado).
