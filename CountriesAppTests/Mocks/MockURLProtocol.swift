@@ -1,13 +1,29 @@
 import Foundation
 
 final class MockURLProtocol: URLProtocol, @unchecked Sendable {
-    private static let lock = NSLock()
-    private static var handler: ((URLRequest) throws -> (HTTPURLResponse, Data))?
+    typealias RequestHandler = @Sendable (URLRequest) throws -> (HTTPURLResponse, Data)
 
-    static func setHandler(_ newHandler: ((URLRequest) throws -> (HTTPURLResponse, Data))?) {
-        lock.lock()
-        defer { lock.unlock() }
-        handler = newHandler
+    private final class HandlerStorage: @unchecked Sendable {
+        private let lock = NSLock()
+        private var handler: RequestHandler?
+
+        func set(_ newHandler: RequestHandler?) {
+            lock.lock()
+            defer { lock.unlock() }
+            handler = newHandler
+        }
+
+        func get() -> RequestHandler? {
+            lock.lock()
+            defer { lock.unlock() }
+            return handler
+        }
+    }
+
+    private static let storage = HandlerStorage()
+
+    static func setHandler(_ newHandler: RequestHandler?) {
+        storage.set(newHandler)
     }
 
     override class func canInit(with request: URLRequest) -> Bool {
@@ -19,11 +35,7 @@ final class MockURLProtocol: URLProtocol, @unchecked Sendable {
     }
 
     override func startLoading() {
-        Self.lock.lock()
-        let currentHandler = Self.handler
-        Self.lock.unlock()
-
-        guard let currentHandler else {
+        guard let currentHandler = Self.storage.get() else {
             client?.urlProtocol(self, didFailWithError: URLError(.badServerResponse))
             return
         }
