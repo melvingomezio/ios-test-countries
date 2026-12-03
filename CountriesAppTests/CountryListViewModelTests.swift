@@ -6,8 +6,8 @@ final class CountryListViewModelTests: XCTestCase {
     private var mockRepository: MockCountryRepository!
     private var sut: CountryListViewModel!
 
-    override func setUp() {
-        super.setUp()
+    override func setUp() async throws {
+        try await super.setUp()
         mockRepository = MockCountryRepository()
         sut = CountryListViewModel(
             fetchCountriesUseCase: FetchCountriesUseCase(repository: mockRepository),
@@ -16,10 +16,10 @@ final class CountryListViewModelTests: XCTestCase {
         )
     }
 
-    override func tearDown() {
+    override func tearDown() async throws {
         sut = nil
         mockRepository = nil
-        super.tearDown()
+        try await super.tearDown()
     }
 
     func testInitialLoadTransitionsFromLoadingToSortedLoadedCountries() async {
